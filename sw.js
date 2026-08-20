@@ -1,10 +1,30 @@
-const CACHE_NAME = 'sa-trip-v2';
+const CACHE_NAME = 'sa-trip-v6';
 const ASSETS = [
   './',
   './index.html',
   './manifest.json',
   './icon-180.png',
-  './icon-512.png'
+  './icon-512.png',
+  './images/day-01.webp', './images/day-02.webp', './images/day-03.webp',
+  './images/day-04.webp', './images/day-05.webp', './images/day-06.webp',
+  './images/day-07.webp', './images/day-08.webp', './images/day-09.webp',
+  './images/day-10.webp', './images/day-11.webp', './images/day-12.webp',
+  './images/vinicolas.webp', './images/pratos.webp', './images/bebidas.webp',
+  './images/section-expenses.webp', './images/section-checklist.webp',
+  './images/dish-bobotie.webp', './images/dish-curry.webp', './images/dish-braai.webp',
+  './images/dish-biltong.webp', './images/dish-boerewors.webp', './images/dish-malva.webp',
+  './images/dish-fish.webp', './images/drink-pinotage.webp', './images/drink-chenin.webp',
+  './images/drink-mcc.webp', './images/drink-amarula.webp', './images/drink-beer.webp',
+  './images/drink-gin.webp',
+  './images/restaurant-gold.webp', './images/restaurant-bokaap.webp',
+  './images/restaurant-bungalow.webp', './images/restaurant-kloof.webp',
+  './images/restaurant-dewaren.webp', './images/restaurant-fatbutcher.webp',
+  './images/restaurant-delaire.webp', './images/restaurant-hussar.webp',
+  './images/restaurant-petite.webp', './images/restaurant-babylon.webp',
+  './images/winery-waterford.webp', './images/winery-thelema.webp',
+  './images/winery-tokara.webp', './images/winery-lanzerac.webp',
+  './images/winery-delaire.webp', './images/winery-haute.webp',
+  './images/winery-boschendal.webp', './images/winery-babylon.webp'
 ];
 
 self.addEventListener('install', e => {
