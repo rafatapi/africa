@@ -1,4 +1,4 @@
-const CACHE_NAME = 'sa-trip-v25';
+const CACHE_NAME = 'sa-trip-v32';
 const ASSETS = [
   './',
   './index.html',
