@@ -134,7 +134,6 @@ h1,h2,h3{font-family:'Playfair Display',Georgia,serif}
 .day-info{flex:1;min-width:0}
 .day-date{font-size:12px;font-weight:600;color:var(--wine);text-transform:uppercase;letter-spacing:.5px}
 .day-title{font-size:15px;font-weight:600;color:var(--charcoal);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.booking-local{margin-top:8px}.booking-local label{display:block;font-size:10px;font-weight:700;color:var(--gray);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}.booking-local input{width:100%;max-width:220px;padding:8px 10px;border:1px solid var(--gray-light);border-radius:8px;background:#fff;font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--wine)}.booking-local small{display:block;margin-top:3px;font-size:9px;color:var(--gray)}
 .visit-date{display:inline-flex;align-items:center;margin:6px 0 2px;padding:5px 9px;border-radius:999px;background:#f3e9dc;color:var(--wine);font-size:12px;font-weight:700}
 .day-toggle{font-size:18px;color:var(--gray);transition:transform .2s;flex-shrink:0}
 .day-card.open .day-toggle{transform:rotate(180deg)}
@@ -154,6 +153,7 @@ h1,h2,h3{font-family:'Playfair Display',Georgia,serif}
 .tl-cost{font-size:11px;color:var(--gold);font-weight:600;margin-top:2px}
 .tl-tip{display:block;margin-top:4px;color:#28713d;font-size:10px;font-weight:600;line-height:1.35}
 .tl-actions{display:flex;gap:6px;margin-top:6px;align-items:center;flex-wrap:wrap}
+.tl-time .check-wrap{justify-content:center;margin-top:7px}.tl-time .check-wrap input[type="checkbox"]{width:21px;height:21px;background:var(--white)}
 
 /* ── BUTTONS ── */
 .btn-map{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:16px;font-size:11px;font-weight:600;text-decoration:none;background:var(--ocean);color:var(--white);border:none;cursor:pointer;transition:opacity .2s}
@@ -295,6 +295,7 @@ h1,h2,h3{font-family:'Playfair Display',Georgia,serif}
 .form-field{display:flex;flex-direction:column;gap:5px}.form-field.full{grid-column:1/-1}
 .form-field label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--gray)}
 .form-field input,.form-field select{width:100%;min-width:0;padding:11px;border:1px solid var(--gray-light);border-radius:8px;background:#fff;color:var(--dark);font-size:14px}
+.expense-conversion{grid-column:1/-1;margin-top:-3px;padding:7px 9px;border-radius:7px;background:var(--cream);color:var(--wine);font-size:11px;font-weight:700}
 .expense-add{width:100%;margin-top:12px;border:0;border-radius:8px;background:var(--wine);color:#fff;padding:12px;font-weight:700}
 .expense-list{margin:0 12px}.expense-empty{text-align:center;color:var(--gray);font-size:13px;padding:28px 12px}
 .expense-item{display:grid;grid-template-columns:38px 1fr auto;gap:10px;align-items:center;padding:12px 4px;border-bottom:1px solid var(--gray-lighter)}
@@ -408,7 +409,6 @@ h1,h2,h3{font-family:'Playfair Display',Georgia,serif}
         <div class="tl-content">
           <div class="tl-name">✈️ Voo LA8060 · Guarulhos → Cape Town</div>
           <div class="tl-desc">LATAM · chegada local 10:55</div>
-          <div class="booking-local"><label for="booking-outbound">Localizador da reserva</label><input class="booking-code" id="booking-outbound" type="text" maxlength="6" autocomplete="off" spellcheck="false" placeholder="Digite no aparelho"><small>Salvo somente neste aparelho</small></div>
           <div class="tl-actions"><div class="check-wrap"><input type="checkbox" id="c-d1-4"><label for="c-d1-4">Feito</label></div></div>
         </div>
       </div>
@@ -657,7 +657,7 @@ h1,h2,h3{font-family:'Playfair Display',Georgia,serif}
       <div class="tl-item" data-id="d12-1"><div class="tl-time">09:00</div><div class="tl-content"><div class="tl-name">Café da manhã</div><div class="tl-actions"><div class="check-wrap"><input type="checkbox" id="c-d12-1"><label for="c-d12-1">Feito</label></div></div></div></div>
       <div class="tl-item" data-id="d12-2"><div class="tl-time">10:00</div><div class="tl-content"><div class="tl-name">Deslocamento → aeroporto CPT</div><div class="tl-desc">Transfer confirmado</div><div class="tl-cost">R$ 410</div><div class="tl-tip">Gorjeta: Motorista: ZAR 50–100</div><div class="tl-actions"><div class="check-wrap"><input type="checkbox" id="c-d12-2"><label for="c-d12-2">Feito</label></div></div></div></div>
       <div class="tl-item" data-id="d12-3"><div class="tl-time">12:30</div><div class="tl-content"><div class="tl-name">Almoço no aeroporto</div><div class="tl-cost">R$ 200</div><div class="tl-tip">Gorjeta: Restaurante/café com serviço: ZAR 60–90</div><div class="tl-actions"><div class="check-wrap"><input type="checkbox" id="c-d12-3"><label for="c-d12-3">Feito</label></div></div></div></div>
-      <div class="tl-item" data-id="d12-4"><div class="tl-time">15:50</div><div class="tl-content"><div class="tl-name">✈️ Voo LA8061 · Cape Town → Guarulhos</div><div class="tl-desc">LATAM</div><div class="booking-local"><label for="booking-return">Localizador da reserva</label><input class="booking-code" id="booking-return" type="text" maxlength="6" autocomplete="off" spellcheck="false" placeholder="Digite no aparelho"><small>Salvo somente neste aparelho</small></div><div class="tl-actions"><div class="check-wrap"><input type="checkbox" id="c-d12-4"><label for="c-d12-4">Feito</label></div></div></div></div>
+      <div class="tl-item" data-id="d12-4"><div class="tl-time">15:50</div><div class="tl-content"><div class="tl-name">✈️ Voo LA8061 · Cape Town → Guarulhos</div><div class="tl-desc">LATAM</div><div class="tl-actions"><div class="check-wrap"><input type="checkbox" id="c-d12-4"><label for="c-d12-4">Feito</label></div></div></div></div>
       <div class="tl-item" data-id="d12-5"><div class="tl-time">19:50</div><div class="tl-content"><div class="tl-name">Chegada GRU (horário local)</div><div class="tl-actions"><div class="check-wrap"><input type="checkbox" id="c-d12-5"><label for="c-d12-5">Feito</label></div></div></div></div>
       <div class="tl-item" data-id="d12-6"><div class="tl-time">22:30</div><div class="tl-content"><div class="tl-name">🏠 Chegada em casa</div><div class="tl-desc">Carro próprio · 1h45</div><div class="tl-actions"><div class="check-wrap"><input type="checkbox" id="c-d12-6"><label for="c-d12-6">Feito</label></div></div></div></div>
     </div>
@@ -793,8 +793,10 @@ h1,h2,h3{font-family:'Playfair Display',Georgia,serif}
   <form class="expense-form" id="expense-form">
     <div class="form-grid">
       <div class="form-field full"><label for="expense-description">Descrição</label><input id="expense-description" maxlength="60" placeholder="Ex.: Almoço em Stellenbosch" required></div>
-      <div class="form-field"><label for="expense-value">Valor (ZAR)</label><input id="expense-value" type="number" inputmode="decimal" min="0.01" step="0.01" placeholder="0,00" required></div>
-      <div class="form-field"><label for="expense-category">Categoria</label><select id="expense-category"><option>Alimentação</option><option>Transporte</option><option>Hospedagem</option><option>Passeios</option><option>Compras</option><option>Outros</option></select></div>
+      <div class="form-field"><label for="expense-value">Valor</label><input id="expense-value" type="number" inputmode="decimal" min="0.01" step="0.01" placeholder="0,00" required></div>
+      <div class="form-field"><label for="expense-currency">Moeda</label><select id="expense-currency"><option value="ZAR">Rand (ZAR)</option><option value="BRL">Real (R$)</option></select></div>
+      <div class="expense-conversion" id="expense-conversion">Digite um valor para ver a conversão</div>
+      <div class="form-field full"><label for="expense-category">Categoria</label><select id="expense-category"><option>Alimentação</option><option>Transporte</option><option>Hospedagem</option><option>Passeios</option><option>Compras</option><option>Outros</option></select></div>
       <div class="form-field full"><label for="expense-day">Dia do roteiro</label><select id="expense-day"></select></div>
       <div class="form-field full"><label for="expense-place">Local ou observação</label><input id="expense-place" maxlength="60" placeholder="Opcional"></div>
     </div>
@@ -864,6 +866,7 @@ const mergeWineRoute=()=>{
  const blueStops=[...document.querySelector('.tram-header.blue').parentElement.querySelectorAll('.tram-stop')],blueList=document.querySelector('.tram-header.blue').parentElement.querySelector('.tram-stops');blueList.classList.add('merged-route');blueList.replaceChildren(modeDivider('🚋 Tram · volta panorâmica'),terminalStep('Franschhoek Terminal · EMBARCA','Tram First 09:30'),routeBadge(blueStops[7],'PASSA','pass','Passagem 09:42 · não descer'),routeBadge(blueStops[5],'PASSA','pass','Passagem 09:48 · não descer'),routeBadge(blueStops[6],'PASSA','pass','Passagem 09:54 · não descer'),terminalStep('Franschhoek Terminal · TROCA','Tram chega 10:00 · ônibus sai 10:30'),modeDivider('🚌 Ônibus · paradas escolhidas'),routeBadge(blueStops[0],'DESCE','','Chegada 10:38 · saída 11:38 · próximo 12:38'),routeBadge(blueStops[1],'PASSA','pass','Passagem 11:48 · não descer'),terminalStep('Franschhoek Terminal · PASSA','12:00 · permanece no circuito de ônibus'),routeBadge(blueStops[2],'DESCE','lunchstop','Chegada 12:08 · saída 15:08 · próximo 16:08'),routeBadge(blueStops[3],'DESCE','','Chegada 15:13 · saída 16:13 · próximo 17:13'),routeBadge(blueStops[4],'DESCE','','Chegada 16:20 · último ônibus 17:20'),terminalStep('Franschhoek Terminal · FIM','Chegada 17:30'));
 };mergeWineRoute();
 const tramCards=[...document.querySelectorAll('#winetram .tram-card')],pdfLinks=[...document.querySelectorAll('#winetram .tram-pdf')];tramCards.forEach((card,index)=>{const wrap=document.createElement('div');wrap.className='tram-card-pdf';wrap.append(pdfLinks[index]);card.querySelector('.tram-price').before(wrap)});document.querySelector('#winetram .tram-pdf-links').remove();const tramTabs=document.createElement('div');tramTabs.className='tram-line-tabs';tramTabs.setAttribute('role','tablist');tramTabs.innerHTML='<button class="tram-line-tab red active" type="button" role="tab" aria-selected="true">🔴 Red Line · 08/09</button><button class="tram-line-tab blue" type="button" role="tab" aria-selected="false">🔵 Blue Line · 09/09</button>';document.querySelector('#winetram .tram-legend').after(tramTabs);const showTramLine=index=>{tramCards.forEach((card,i)=>card.classList.toggle('line-hidden',i!==index));[...tramTabs.children].forEach((button,i)=>{button.classList.toggle('active',i===index);button.setAttribute('aria-selected',String(i===index))})};[...tramTabs.children].forEach((button,index)=>button.addEventListener('click',()=>showTramLine(index)));showTramLine(0);
+document.querySelectorAll('#roteiro .tl-item').forEach(item=>{const time=item.querySelector('.tl-time'),check=item.querySelector('.tl-actions .check-wrap');if(!time||!check)return;const input=check.querySelector('input'),name=item.querySelector('.tl-name')?.textContent.trim()||'item do roteiro';input.setAttribute('aria-label',`Concluir ${name}`);check.querySelector('label')?.remove();time.append(check);const actions=item.querySelector('.tl-actions');if(actions&&!actions.children.length)actions.remove()});
 // ── DIA ATUAL ──
 const tripStart=new Date(2026,7,30),tripEnd=new Date(2026,8,10),todayLocal=new Date();todayLocal.setHours(0,0,0,0);let currentDayIndex=Math.floor((todayLocal-tripStart)/86400000);currentDayIndex=Math.max(0,Math.min(11,currentDayIndex));const currentDayNumber=currentDayIndex+1,currentSource=document.querySelector(`#roteiro .day-card[data-day="${currentDayNumber}"]`),currentClone=currentSource.cloneNode(true);currentClone.classList.add('open','current-day-card');currentClone.querySelectorAll('[id]').forEach(el=>{const originalId=el.id;el.id=`today-${originalId}`;if(el.matches('input[type="checkbox"]'))el.dataset.checkKey=originalId});currentClone.querySelectorAll('label[for]').forEach(label=>label.setAttribute('for',`today-${label.getAttribute('for')}`));const currentSection=document.createElement('div');currentSection.className='section active';currentSection.id='diaatual';const currentState=todayLocal<tripStart?'Antes da viagem · exibindo o primeiro dia':todayLocal>tripEnd?'Viagem concluída · exibindo o último dia':'Hoje na viagem';currentSection.innerHTML='<div class="section-header"><h2>Dia Atual</h2><p>Seu roteiro completo para consultar durante o dia</p></div><div class="current-day-status"></div>';currentSection.querySelector('.current-day-status').textContent=currentState;currentSection.append(currentClone);document.getElementById('roteiro').before(currentSection);document.getElementById('roteiro').classList.remove('active');const currentNav=document.createElement('button');currentNav.className='nav-btn active';currentNav.dataset.section='diaatual';currentNav.textContent='☀️ Dia Atual';const roteiroNav=document.querySelector('.nav-btn[data-section="roteiro"]');roteiroNav.classList.remove('active');roteiroNav.before(currentNav);
 // ── NAV ──
@@ -975,7 +978,7 @@ function moneyTotalsFromText(text){
 function plannedDayTotal(card){
   let low=0,high=0;
   card.querySelectorAll('.tl-cost').forEach(el=>{const text=el.textContent,zarRanges=zarValues(text);if(zarRanges.length){zarRanges.forEach(range=>{low+=range[0];high+=range[1]})}else{[...text.matchAll(/R\$\s*([\d.]+(?:,\d+)?)/g)].forEach(match=>{const value=Number(match[1].replaceAll('.','').replace(',','.'))/.34;low+=value;high+=value})}});
-  card.querySelectorAll('.tl-tip').forEach(el=>zarValues(el.textContent).forEach(range=>{low+=range[0];high+=range[1]}));
+  card.querySelectorAll('.tl-tip').forEach(el=>zarValues(el.textContent).forEach(range=>{const average=(range[0]+range[1])/2;low+=average;high+=average}));
   return{low,high};
 }
 function plannedLabel(card){const {low,high}=plannedDayTotal(card);if(!low&&!high)return'—';return dualMoneyFromZar(low,high)}
@@ -1014,35 +1017,25 @@ function renderExpenses(){
 }
 document.getElementById('expense-form').addEventListener('submit',event=>{
   event.preventDefault();
-  const value=Number(document.getElementById('expense-value').value);
-  if(!Number.isFinite(value)||value<=0)return;
-  expenses.push({id:Date.now().toString(),description:document.getElementById('expense-description').value.trim(),value,category:document.getElementById('expense-category').value,place:document.getElementById('expense-place').value.trim(),tripDay:Number(expenseDaySelect.value),date:new Date().toISOString()});
-  event.target.reset();expenseDaySelect.value=String(currentDayNumber);saveExpenses();document.getElementById('expense-description').focus();
+  const enteredValue=Number(document.getElementById('expense-value').value),currency=document.getElementById('expense-currency').value;
+  if(!Number.isFinite(enteredValue)||enteredValue<=0)return;
+  const value=currency==='BRL'?enteredValue/ZAR_TO_BRL:enteredValue;
+  expenses.push({id:Date.now().toString(),description:document.getElementById('expense-description').value.trim(),value,enteredValue,currency,category:document.getElementById('expense-category').value,place:document.getElementById('expense-place').value.trim(),tripDay:Number(expenseDaySelect.value),date:new Date().toISOString()});
+  event.target.reset();expenseDaySelect.value=String(currentDayNumber);updateExpenseConversion();saveExpenses();document.getElementById('expense-description').focus();
 });
+const expenseValueInput=document.getElementById('expense-value'),expenseCurrency=document.getElementById('expense-currency'),expenseConversion=document.getElementById('expense-conversion');
+function updateExpenseConversion(){const value=Number(expenseValueInput.value);if(!Number.isFinite(value)||value<=0){expenseConversion.textContent='Digite um valor para ver a conversão';return}const valueZar=expenseCurrency.value==='BRL'?value/ZAR_TO_BRL:value;expenseConversion.textContent=`Conversão: ${dualMoneyFromZar(valueZar)}`}
+expenseValueInput.addEventListener('input',updateExpenseConversion);expenseCurrency.addEventListener('change',updateExpenseConversion);
 document.getElementById('expense-list').addEventListener('click',event=>{const id=event.target.dataset.expenseDelete;if(id){expenses=expenses.filter(item=>item.id!==id);saveExpenses();}});
 document.getElementById('expense-clear').addEventListener('click',()=>{if(expenses.length&&confirm('Limpar todos os gastos registrados?')){expenses=[];saveExpenses();}});
 document.getElementById('expense-export').addEventListener('click',()=>{
   if(!expenses.length)return alert('Nenhum gasto para exportar.');
-  const rows=[['Data','Dia do roteiro','Descrição','Categoria','Local','Valor ZAR'],...expenses.map(e=>[new Date(e.date).toLocaleDateString('pt-BR'),expenseTripDay(e)||'',e.description,e.category,e.place,e.value.toFixed(2)])];
+  const rows=[['Data','Dia do roteiro','Descrição','Categoria','Local','Valor BRL','Valor ZAR'],...expenses.map(e=>[new Date(e.date).toLocaleDateString('pt-BR'),expenseTripDay(e)||'',e.description,e.category,e.place,(e.value*ZAR_TO_BRL).toFixed(2),e.value.toFixed(2)])];
   const csv='\uFEFF'+rows.map(row=>row.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(';')).join('\n');
   const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));link.download='gastos-africa-do-sul.csv';link.click();URL.revokeObjectURL(link.href);
 });
 renderExpenses();
 standardizeDisplayedMoney();
-
-// ── LOCALIZADOR DOS VOOS — SOMENTE NESTE APARELHO ──
-const BOOKING_KEY = 'sa-trip-booking-code';
-const bookingInputs = document.querySelectorAll('.booking-code');
-let bookingCode = '';
-try { bookingCode = localStorage.getItem(BOOKING_KEY) || ''; } catch {}
-bookingInputs.forEach(input => {
-  input.value = bookingCode;
-  input.addEventListener('input', () => {
-    const value = input.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6);
-    bookingInputs.forEach(other => { other.value = value; });
-    try { localStorage.setItem(BOOKING_KEY, value); } catch {}
-  });
-});
 
 // ── SERVICE WORKER ──
 if ('serviceWorker' in navigator) {
