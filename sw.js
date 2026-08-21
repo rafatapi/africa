@@ -1,4 +1,4 @@
-const CACHE_NAME = 'sa-trip-v8';
+const CACHE_NAME = 'sa-trip-v17';
 const ASSETS = [
   './',
   './index.html',
@@ -24,7 +24,7 @@ const ASSETS = [
   './images/winery-waterford.webp', './images/winery-thelema.webp',
   './images/winery-tokara.webp', './images/winery-lanzerac.webp',
   './images/winery-delaire.webp', './images/winery-haute.webp',
-  './images/winery-boschendal.webp', './images/winery-babylon.webp'
+  './images/winery-boschendal.webp', './images/winery-paserene.jpg', './images/winery-babylon.webp'
 ];
 
 self.addEventListener('install', e => {
