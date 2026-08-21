@@ -142,6 +142,7 @@ h1,h2,h3{font-family:'Playfair Display',Georgia,serif}
 .day-card.open .day-note{display:block}
 .day-body{display:none;padding:0 12px 12px}
 .day-card.open .day-body{display:block}
+.current-day-status{margin:0 12px 12px;padding:11px 14px;border-radius:10px;background:var(--cream);color:var(--wine);font-size:12px;font-weight:700}.current-day-card{border-color:var(--gold);box-shadow:0 6px 22px rgba(70,35,39,.13)}.current-day-card .day-body,.current-day-card .day-note{display:block!important}.current-day-card .day-toggle{display:none}.current-day-card .day-header{cursor:default}.current-day-card .day-photo{height:220px}
 
 /* ── TIMELINE ── */
 .tl-item{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--gray-lighter);position:relative}
@@ -301,6 +302,8 @@ h1,h2,h3{font-family:'Playfair Display',Georgia,serif}
 .expense-info strong{display:block;font-size:13px}.expense-info small{font-size:10px;color:var(--gray)}
 .expense-value{text-align:right}.expense-value strong{display:block;font-size:13px}.expense-delete{border:0;background:none;color:var(--gray);font-size:11px;padding:4px}
 .expense-actions{display:flex;gap:8px;padding:8px 12px 18px}.expense-actions button{flex:1;border:1px solid var(--gray-light);border-radius:8px;background:var(--white);padding:10px;font-size:11px;font-weight:700;color:var(--dark)}
+.day-expense-summary{display:flex;align-items:center;justify-content:flex-end;gap:14px;margin:0 14px 9px;padding:7px 10px;border:1px solid #eadfd5;border-radius:8px;background:#fbf7f2;color:var(--dark)}
+.day-expense-metric{display:flex;align-items:baseline;gap:5px;white-space:nowrap}.day-expense-metric span{font-size:9px;font-weight:700;color:var(--gray);text-transform:uppercase;letter-spacing:.04em}.day-expense-metric strong{font-size:13px;color:var(--wine)}.day-expense-metric.planned strong{color:#8a6718}
 
 @media(min-width:600px){
   .place-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -792,6 +795,7 @@ h1,h2,h3{font-family:'Playfair Display',Georgia,serif}
       <div class="form-field full"><label for="expense-description">Descrição</label><input id="expense-description" maxlength="60" placeholder="Ex.: Almoço em Stellenbosch" required></div>
       <div class="form-field"><label for="expense-value">Valor (ZAR)</label><input id="expense-value" type="number" inputmode="decimal" min="0.01" step="0.01" placeholder="0,00" required></div>
       <div class="form-field"><label for="expense-category">Categoria</label><select id="expense-category"><option>Alimentação</option><option>Transporte</option><option>Hospedagem</option><option>Passeios</option><option>Compras</option><option>Outros</option></select></div>
+      <div class="form-field full"><label for="expense-day">Dia do roteiro</label><select id="expense-day"></select></div>
       <div class="form-field full"><label for="expense-place">Local ou observação</label><input id="expense-place" maxlength="60" placeholder="Opcional"></div>
     </div>
     <button class="expense-add" type="submit">Adicionar gasto</button>
@@ -860,6 +864,8 @@ const mergeWineRoute=()=>{
  const blueStops=[...document.querySelector('.tram-header.blue').parentElement.querySelectorAll('.tram-stop')],blueList=document.querySelector('.tram-header.blue').parentElement.querySelector('.tram-stops');blueList.classList.add('merged-route');blueList.replaceChildren(modeDivider('🚋 Tram · volta panorâmica'),terminalStep('Franschhoek Terminal · EMBARCA','Tram First 09:30'),routeBadge(blueStops[7],'PASSA','pass','Passagem 09:42 · não descer'),routeBadge(blueStops[5],'PASSA','pass','Passagem 09:48 · não descer'),routeBadge(blueStops[6],'PASSA','pass','Passagem 09:54 · não descer'),terminalStep('Franschhoek Terminal · TROCA','Tram chega 10:00 · ônibus sai 10:30'),modeDivider('🚌 Ônibus · paradas escolhidas'),routeBadge(blueStops[0],'DESCE','','Chegada 10:38 · saída 11:38 · próximo 12:38'),routeBadge(blueStops[1],'PASSA','pass','Passagem 11:48 · não descer'),terminalStep('Franschhoek Terminal · PASSA','12:00 · permanece no circuito de ônibus'),routeBadge(blueStops[2],'DESCE','lunchstop','Chegada 12:08 · saída 15:08 · próximo 16:08'),routeBadge(blueStops[3],'DESCE','','Chegada 15:13 · saída 16:13 · próximo 17:13'),routeBadge(blueStops[4],'DESCE','','Chegada 16:20 · último ônibus 17:20'),terminalStep('Franschhoek Terminal · FIM','Chegada 17:30'));
 };mergeWineRoute();
 const tramCards=[...document.querySelectorAll('#winetram .tram-card')],pdfLinks=[...document.querySelectorAll('#winetram .tram-pdf')];tramCards.forEach((card,index)=>{const wrap=document.createElement('div');wrap.className='tram-card-pdf';wrap.append(pdfLinks[index]);card.querySelector('.tram-price').before(wrap)});document.querySelector('#winetram .tram-pdf-links').remove();const tramTabs=document.createElement('div');tramTabs.className='tram-line-tabs';tramTabs.setAttribute('role','tablist');tramTabs.innerHTML='<button class="tram-line-tab red active" type="button" role="tab" aria-selected="true">🔴 Red Line · 08/09</button><button class="tram-line-tab blue" type="button" role="tab" aria-selected="false">🔵 Blue Line · 09/09</button>';document.querySelector('#winetram .tram-legend').after(tramTabs);const showTramLine=index=>{tramCards.forEach((card,i)=>card.classList.toggle('line-hidden',i!==index));[...tramTabs.children].forEach((button,i)=>{button.classList.toggle('active',i===index);button.setAttribute('aria-selected',String(i===index))})};[...tramTabs.children].forEach((button,index)=>button.addEventListener('click',()=>showTramLine(index)));showTramLine(0);
+// ── DIA ATUAL ──
+const tripStart=new Date(2026,7,30),tripEnd=new Date(2026,8,10),todayLocal=new Date();todayLocal.setHours(0,0,0,0);let currentDayIndex=Math.floor((todayLocal-tripStart)/86400000);currentDayIndex=Math.max(0,Math.min(11,currentDayIndex));const currentDayNumber=currentDayIndex+1,currentSource=document.querySelector(`#roteiro .day-card[data-day="${currentDayNumber}"]`),currentClone=currentSource.cloneNode(true);currentClone.classList.add('open','current-day-card');currentClone.querySelectorAll('[id]').forEach(el=>{const originalId=el.id;el.id=`today-${originalId}`;if(el.matches('input[type="checkbox"]'))el.dataset.checkKey=originalId});currentClone.querySelectorAll('label[for]').forEach(label=>label.setAttribute('for',`today-${label.getAttribute('for')}`));const currentSection=document.createElement('div');currentSection.className='section active';currentSection.id='diaatual';const currentState=todayLocal<tripStart?'Antes da viagem · exibindo o primeiro dia':todayLocal>tripEnd?'Viagem concluída · exibindo o último dia':'Hoje na viagem';currentSection.innerHTML='<div class="section-header"><h2>Dia Atual</h2><p>Seu roteiro completo para consultar durante o dia</p></div><div class="current-day-status"></div>';currentSection.querySelector('.current-day-status').textContent=currentState;currentSection.append(currentClone);document.getElementById('roteiro').before(currentSection);document.getElementById('roteiro').classList.remove('active');const currentNav=document.createElement('button');currentNav.className='nav-btn active';currentNav.dataset.section='diaatual';currentNav.textContent='☀️ Dia Atual';const roteiroNav=document.querySelector('.nav-btn[data-section="roteiro"]');roteiroNav.classList.remove('active');roteiroNav.before(currentNav);
 // ── NAV ──
 document.querySelectorAll('.nav-btn').forEach(btn => {
   btn.addEventListener('click', () => {
@@ -898,7 +904,7 @@ function saveChecks(data) {
 
 const checks = loadChecks();
 document.querySelectorAll('input[type="checkbox"]').forEach(cb => {
-  const id = cb.id;
+  const id = cb.dataset.checkKey || cb.id;
   if (checks[id]) {
     cb.checked = true;
     applyCheck(cb, true);
@@ -906,7 +912,7 @@ document.querySelectorAll('input[type="checkbox"]').forEach(cb => {
   cb.addEventListener('change', () => {
     checks[id] = cb.checked;
     saveChecks(checks);
-    applyCheck(cb, cb.checked);
+    document.querySelectorAll('input[type="checkbox"]').forEach(other=>{if((other.dataset.checkKey||other.id)===id){other.checked=cb.checked;applyCheck(other,cb.checked)}});
     updateProgress();
   });
 });
@@ -946,35 +952,83 @@ const EXPENSE_KEY = 'sa-trip-expenses-v1';
 const expenseIcons = {Alimentação:'🍽️',Transporte:'🚗',Hospedagem:'🏨',Passeios:'🎟️',Compras:'🛍️',Outros:'•'};
 let expenses = [];
 try { expenses = JSON.parse(localStorage.getItem(EXPENSE_KEY)) || []; } catch {}
-const zar = new Intl.NumberFormat('pt-BR',{style:'currency',currency:'ZAR'});
+const zar = new Intl.NumberFormat('pt-BR',{style:'currency',currency:'ZAR',maximumFractionDigits:0});
+const brl = new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0}),ZAR_TO_BRL=.34;
+const expenseDaySelect=document.getElementById('expense-day');
+document.querySelectorAll('#roteiro .day-card[data-day]').forEach(card=>{const option=document.createElement('option');option.value=card.dataset.day;option.textContent=`Dia ${card.dataset.day} · ${card.querySelector('.day-date').textContent} · ${card.querySelector('.day-title').textContent}`;expenseDaySelect.append(option)});
+expenseDaySelect.value=String(currentDayNumber);
+
+function expenseTripDay(item){
+  if(item.tripDay)return Number(item.tripDay);
+  const date=new Date(item.date),localDate=new Date(date.getFullYear(),date.getMonth(),date.getDate());
+  const inferred=Math.floor((localDate-tripStart)/86400000)+1;
+  return inferred>=1&&inferred<=12?inferred:0;
+}
+function zarValues(text){return [...text.matchAll(/(?:ZAR|\bR(?!\$))\s*([\d.]+)(?:\s*[–-]\s*([\d.]+))?/gi)].map(match=>{let low=Number(match[1].replaceAll('.','')),high=Number((match[2]||match[1]).replaceAll('.',''));const tail=text.slice(match.index,match.index+match[0].length+5);if(/\bpp\b/i.test(tail)){low*=2;high*=2}return[low,high]})}
+function moneyRange(low,high,formatter){const roundedLow=Math.round(low),roundedHigh=Math.round(high);return roundedLow===roundedHigh?formatter.format(roundedLow):`${formatter.format(roundedLow)}–${formatter.format(roundedHigh)}`}
+function dualMoneyFromZar(low,high=low){return`${moneyRange(low*ZAR_TO_BRL,high*ZAR_TO_BRL,brl)} · ${moneyRange(low,high,zar)}`}
+function moneyTotalsFromText(text){
+  const ranges=zarValues(text);if(ranges.length)return ranges.reduce((total,range)=>({low:total.low+range[0],high:total.high+range[1]}),{low:0,high:0});
+  const values=[...text.matchAll(/R\$\s*([\d.]+(?:,\d+)?)(?:\s*[–-]\s*(?:R\$\s*)?([\d.]+(?:,\d+)?))?/g)].map(match=>[Number(match[1].replaceAll('.','').replace(',','.'))/ZAR_TO_BRL,Number((match[2]||match[1]).replaceAll('.','').replace(',','.'))/ZAR_TO_BRL]);
+  return values.reduce((total,range)=>({low:total.low+range[0],high:total.high+range[1]}),{low:0,high:0});
+}
+function plannedDayTotal(card){
+  let low=0,high=0;
+  card.querySelectorAll('.tl-cost').forEach(el=>{const text=el.textContent,zarRanges=zarValues(text);if(zarRanges.length){zarRanges.forEach(range=>{low+=range[0];high+=range[1]})}else{[...text.matchAll(/R\$\s*([\d.]+(?:,\d+)?)/g)].forEach(match=>{const value=Number(match[1].replaceAll('.','').replace(',','.'))/.34;low+=value;high+=value})}});
+  card.querySelectorAll('.tl-tip').forEach(el=>zarValues(el.textContent).forEach(range=>{low+=range[0];high+=range[1]}));
+  return{low,high};
+}
+function plannedLabel(card){const {low,high}=plannedDayTotal(card);if(!low&&!high)return'—';return dualMoneyFromZar(low,high)}
+function renderDayExpenseTotals(){
+  document.querySelectorAll('.day-card[data-day]').forEach(card=>{
+    let summary=card.querySelector('.day-expense-summary');
+    if(!summary){summary=document.createElement('div');summary.className='day-expense-summary';summary.innerHTML='<div class="day-expense-metric planned"><span>Previsto</span><strong></strong></div><div class="day-expense-metric actual"><span>Gasto</span><strong></strong></div>';card.querySelector('.day-body').before(summary)}
+    const day=Number(card.dataset.day),total=expenses.filter(item=>expenseTripDay(item)===day).reduce((sum,item)=>sum+item.value,0);
+    summary.querySelector('.planned strong').textContent=plannedLabel(card);summary.querySelector('.actual strong').textContent=dualMoneyFromZar(total);
+  });
+}
+
+function standardizeDisplayedMoney(){
+  document.querySelectorAll('.tl-cost,.tl-tip,.tram-cost-est,.place-detail').forEach(el=>{
+    if(el.classList.contains('place-detail')&&!['💰','💵'].includes(el.querySelector('.pd-icon')?.textContent.trim()))return;
+    const target=el.classList.contains('place-detail')?el.querySelector('.pd-text'):el;if(!target||target.dataset.moneyStandardized)return;
+    const original=target.textContent.trim(),totals=moneyTotalsFromText(original);if(!totals.low&&!totals.high)return;
+    let prefix='';
+    if(el.classList.contains('tl-tip')||original.toLowerCase().startsWith('gorjeta'))prefix='Gorjeta: ';
+    else if(el.classList.contains('tram-cost-est')||original.toLowerCase().startsWith('estimativa'))prefix='Estimativa: ';
+    target.textContent=`${prefix}${dualMoneyFromZar(totals.low,totals.high)}${/\/\s*casal/i.test(original)?' / casal':''}`;target.dataset.moneyStandardized='true';
+  });
+}
 
 function saveExpenses(){ try { localStorage.setItem(EXPENSE_KEY,JSON.stringify(expenses)); } catch {} renderExpenses(); }
 function escapeText(text){ const el=document.createElement('span');el.textContent=text;return el.innerHTML; }
 function renderExpenses(){
   const total=expenses.reduce((sum,item)=>sum+item.value,0);
-  document.getElementById('expense-total').textContent=zar.format(total);
+  document.getElementById('expense-total').textContent=dualMoneyFromZar(total);
   const grouped=expenses.reduce((acc,item)=>{acc[item.category]=(acc[item.category]||0)+item.value;return acc;},{});
-  document.getElementById('expense-breakdown').innerHTML=Object.entries(grouped).map(([cat,value])=>`<span class="expense-chip">${expenseIcons[cat]} ${cat}: ${zar.format(value)}</span>`).join('');
+  document.getElementById('expense-breakdown').innerHTML=Object.entries(grouped).map(([cat,value])=>`<span class="expense-chip">${expenseIcons[cat]} ${cat}: ${dualMoneyFromZar(value)}</span>`).join('');
+  renderDayExpenseTotals();
   const list=document.getElementById('expense-list');
   if(!expenses.length){list.innerHTML='<div class="expense-empty">Nenhum gasto registrado ainda.</div>';return;}
-  list.innerHTML=[...expenses].reverse().map(item=>`<div class="expense-item"><div class="expense-icon">${expenseIcons[item.category]}</div><div class="expense-info"><strong>${escapeText(item.description)}</strong><small>${item.category}${item.place?' · '+escapeText(item.place):''} · ${new Date(item.date).toLocaleDateString('pt-BR')}</small></div><div class="expense-value"><strong>${zar.format(item.value)}</strong><button class="expense-delete" data-expense-delete="${item.id}" aria-label="Excluir ${escapeText(item.description)}">Excluir</button></div></div>`).join('');
+  list.innerHTML=[...expenses].reverse().map(item=>`<div class="expense-item"><div class="expense-icon">${expenseIcons[item.category]}</div><div class="expense-info"><strong>${escapeText(item.description)}</strong><small>${item.category}${item.place?' · '+escapeText(item.place):''} · ${expenseTripDay(item)?'Dia '+expenseTripDay(item)+' · ':''}${new Date(item.date).toLocaleDateString('pt-BR')}</small></div><div class="expense-value"><strong>${dualMoneyFromZar(item.value)}</strong><button class="expense-delete" data-expense-delete="${item.id}" aria-label="Excluir ${escapeText(item.description)}">Excluir</button></div></div>`).join('');
 }
 document.getElementById('expense-form').addEventListener('submit',event=>{
   event.preventDefault();
   const value=Number(document.getElementById('expense-value').value);
   if(!Number.isFinite(value)||value<=0)return;
-  expenses.push({id:Date.now().toString(),description:document.getElementById('expense-description').value.trim(),value,category:document.getElementById('expense-category').value,place:document.getElementById('expense-place').value.trim(),date:new Date().toISOString()});
-  event.target.reset();saveExpenses();document.getElementById('expense-description').focus();
+  expenses.push({id:Date.now().toString(),description:document.getElementById('expense-description').value.trim(),value,category:document.getElementById('expense-category').value,place:document.getElementById('expense-place').value.trim(),tripDay:Number(expenseDaySelect.value),date:new Date().toISOString()});
+  event.target.reset();expenseDaySelect.value=String(currentDayNumber);saveExpenses();document.getElementById('expense-description').focus();
 });
 document.getElementById('expense-list').addEventListener('click',event=>{const id=event.target.dataset.expenseDelete;if(id){expenses=expenses.filter(item=>item.id!==id);saveExpenses();}});
 document.getElementById('expense-clear').addEventListener('click',()=>{if(expenses.length&&confirm('Limpar todos os gastos registrados?')){expenses=[];saveExpenses();}});
 document.getElementById('expense-export').addEventListener('click',()=>{
   if(!expenses.length)return alert('Nenhum gasto para exportar.');
-  const rows=[['Data','Descrição','Categoria','Local','Valor ZAR'],...expenses.map(e=>[new Date(e.date).toLocaleDateString('pt-BR'),e.description,e.category,e.place,e.value.toFixed(2)])];
+  const rows=[['Data','Dia do roteiro','Descrição','Categoria','Local','Valor ZAR'],...expenses.map(e=>[new Date(e.date).toLocaleDateString('pt-BR'),expenseTripDay(e)||'',e.description,e.category,e.place,e.value.toFixed(2)])];
   const csv='\uFEFF'+rows.map(row=>row.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(';')).join('\n');
   const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));link.download='gastos-africa-do-sul.csv';link.click();URL.revokeObjectURL(link.href);
 });
 renderExpenses();
+standardizeDisplayedMoney();
 
 // ── LOCALIZADOR DOS VOOS — SOMENTE NESTE APARELHO ──
 const BOOKING_KEY = 'sa-trip-booking-code';
