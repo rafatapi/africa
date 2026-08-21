@@ -1,10 +1,12 @@
-const CACHE_NAME = 'sa-trip-v17';
+const CACHE_NAME = 'sa-trip-v25';
 const ASSETS = [
   './',
   './index.html',
   './manifest.json',
   './icon-180.png',
   './icon-512.png',
+  './assets/pdf/wine-tram-blue-line.pdf',
+  './assets/pdf/wine-tram-red-line.pdf',
   './images/day-01.webp', './images/day-02.webp', './images/day-03.webp',
   './images/day-04.webp', './images/day-05.webp', './images/day-06.webp',
   './images/day-07.webp', './images/day-08.webp', './images/day-09.webp',
