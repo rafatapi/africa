@@ -1,4 +1,4 @@
-const CACHE_NAME = 'sa-trip-v44';
+const CACHE_NAME = 'sa-trip-v49';
 const ASSETS = [
   './',
   './index.html',
@@ -12,7 +12,7 @@ const ASSETS = [
   './images/day-04.webp', './images/day-05.webp', './images/day-06.webp',
   './images/day-07.webp', './images/day-08.webp', './images/day-09.webp',
   './images/day-10.webp', './images/day-11.webp', './images/day-12.webp',
-  './images/vinicolas.webp', './images/pratos.webp', './images/bebidas.webp',
+  './images/vinicolas-v2.webp', './images/pratos.webp', './images/bebidas.webp',
   './images/section-expenses.webp', './images/section-checklist.webp',
   './images/dish-bobotie.webp', './images/dish-curry.webp', './images/dish-braai.webp',
   './images/dish-biltong.webp', './images/dish-boerewors.webp', './images/dish-malva.webp',
@@ -20,14 +20,24 @@ const ASSETS = [
   './images/drink-mcc.webp', './images/drink-amarula.webp', './images/drink-beer.webp',
   './images/drink-gin.webp',
   './images/restaurant-gold.webp', './images/restaurant-bokaap.webp',
-  './images/restaurant-bungalow.webp', './images/restaurant-kloof.webp',
+  './images/restaurant-bungalow-v2.webp', './images/restaurant-kloof-v2.webp',
   './images/restaurant-dewaren.webp', './images/restaurant-fatbutcher.webp',
-  './images/restaurant-delaire.webp', './images/restaurant-hussar.webp',
+  './images/restaurant-delaire-v2.webp', './images/restaurant-hussar.webp',
   './images/restaurant-petite.webp', './images/restaurant-babylon.webp',
+  './images/restaurant-butcher-shop.webp', './images/restaurant-seaforth.webp',
+  './images/restaurant-two-oceans.webp', './images/restaurant-hard-rock.webp',
+  './images/restaurant-sevruga.webp', './images/restaurant-carne.webp',
+  './images/restaurant-franks.webp',
   './images/winery-waterford.webp', './images/winery-thelema.webp',
   './images/winery-tokara.webp', './images/winery-lanzerac.webp',
   './images/winery-delaire.webp', './images/winery-haute.webp',
-  './images/winery-boschendal.webp', './images/winery-paserene.jpg', './images/winery-babylon.webp'
+  './images/winery-boschendal.webp', './images/winery-paserene.jpg', './images/winery-babylon.webp',
+  './images/winery-asara.webp', './images/winery-middelvlei.webp',
+  './images/winery-dornier-new.webp', './images/winery-peter-falke.webp',
+  './images/winery-rickety.webp', './images/winery-grande-provence.webp',
+  './images/winery-mont-rochelle.webp', './images/winery-la-bri.webp',
+  './images/winery-maison.webp', './images/winery-klein-goederust.webp',
+  './images/winery-holden-manz.webp', './images/winery-franschhoek-cellar.webp'
 ];
 
 self.addEventListener('install', e => {
