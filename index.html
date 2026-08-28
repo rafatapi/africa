@@ -926,6 +926,22 @@ document.querySelectorAll('#restaurantes .place-card,#vinicolas .place-card').fo
  let check=actions.querySelector('.check-wrap');if(!check){const section=card.closest('.section')?.id||'local',id=`c-${section}-${placeSlug(title)}`;check=document.createElement('div');check.className='check-wrap';check.innerHTML=`<input type="checkbox" id="${id}"><label for="${id}">Visitei</label>`}else{const label=check.querySelector('label');if(label)label.textContent='Visitei'}
  actions.append(check);
 });
+// Exibe restaurantes e vinícolas na ordem cronológica da viagem.
+const sortPlacesByVisitDay=sectionId=>{
+ const grid=document.querySelector(`#${sectionId} .place-grid`);if(!grid)return;
+ const cards=[...grid.querySelectorAll(':scope > .place-card')];
+ const visitKey=card=>{const match=card.querySelector('.visit-date')?.textContent.match(/(\d{2})\/(\d{2})/);return match?Number(match[2])*100+Number(match[1]):9999};
+ cards.sort((a,b)=>visitKey(a)-visitKey(b));
+ grid.querySelectorAll(':scope > .region-divider').forEach(divider=>divider.remove());
+ let currentDate='';
+ cards.forEach(card=>{
+  const date=card.querySelector('.visit-date')?.textContent.match(/\d{2}\/\d{2}/)?.[0]||'Sem data';
+  if(date!==currentDate){const divider=document.createElement('div');divider.className='region-divider';divider.innerHTML=`<span>📅 ${date}</span>`;grid.append(divider);currentDate=date}
+  grid.append(card);
+ });
+};
+sortPlacesByVisitDay('restaurantes');
+sortPlacesByVisitDay('vinicolas');
 const refreshedRestaurantPhotos={'The Bungalow':['images/restaurant-bungalow-v2.webp','Terraço real do The Bungalow com vista para o oceano em Clifton'],'Kloof Street House':['images/restaurant-kloof-v2.webp','Entrada ajardinada real do Kloof Street House'],'Delaire Graff Restaurant':['images/restaurant-delaire-v2.webp','Exterior e terraço reais do Delaire Graff Restaurant']};
 document.querySelectorAll('#restaurantes .place-card').forEach(card=>{const photo=refreshedRestaurantPhotos[card.querySelector('h3')?.textContent.trim()];if(!photo)return;const img=card.querySelector('.place-photo');img.src=photo[0];img.alt=photo[1]});
 // Valores pagos antes da viagem: não entram novamente no total previsto.
