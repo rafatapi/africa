@@ -930,25 +930,6 @@ sortPlacesByVisitDay('restaurantes');
 sortPlacesByVisitDay('vinicolas');
 const refreshedRestaurantPhotos={'The Bungalow':['images/restaurant-bungalow-v2.webp','Terraço real do The Bungalow com vista para o oceano em Clifton'],'Kloof Street House':['images/restaurant-kloof-v2.webp','Entrada ajardinada real do Kloof Street House'],'Delaire Graff Restaurant':['images/restaurant-delaire-v2.webp','Exterior e terraço reais do Delaire Graff Restaurant']};
 document.querySelectorAll('#restaurantes .place-card').forEach(card=>{const photo=refreshedRestaurantPhotos[card.querySelector('h3')?.textContent.trim()];if(!photo)return;const img=card.querySelector('.place-photo');img.src=photo[0];img.alt=photo[1]});
-// Valores pagos antes da viagem: não entram novamente no total previsto.
-const markPrepaid=(id,label,remaining='')=>{const item=document.querySelector(`[data-id="${id}"]`);if(!item)return;const content=item.querySelector('.tl-content'),cost=content.querySelector('.tl-cost');if(remaining){if(cost)cost.textContent=remaining;else{const el=document.createElement('div');el.className='tl-cost';el.textContent=remaining;(content.querySelector('.tl-tip')||content.querySelector('.tl-actions')).before(el)}}else cost?.remove();const paid=document.createElement('div');paid.className='tl-paid';paid.textContent=`✓ Pago antecipadamente · ${label}`;(content.querySelector('.tl-desc')||content.querySelector('.tl-name')).after(paid)};
-markPrepaid('d2-2','R$ 123,44');
-markPrepaid('d3-2','ingresso R$ 312,75','Uber R$ 42');
-markPrepaid('d2-7','R$ 167,90','Saldo estimado ZAR 626 / casal');
-markPrepaid('d4-2','parte do pacote Aquila + Península');
-markPrepaid('d6-2','parte do pacote Aquila + Península');
-markPrepaid('d7-2','StellenBus integralmente pago');
-markPrepaid('d8-2','StellenBus pago','Degustação ZAR 300 / casal');
-markPrepaid('d9-2','StellenBus integralmente pago');
-markPrepaid('d10-2','Wine Tram pago');
-markPrepaid('d11-2','Wine Tram pago');
-markPrepaid('d9-3','sinal ZAR 1.001','Saldo estimado ZAR 599–1.399 / casal');
-markPrepaid('d10-6','sinal ZAR 600','Saldo estimado ZAR 800–1.600 / casal');
-markPrepaid('d10-8','sinal ZAR 410','Saldo estimado ZAR 790–1.390 / casal');
-markPrepaid('d11-5','sinal ZAR 400','Saldo estimado ZAR 1.200–2.000 / casal');
-markPrepaid('d11-8','sinal ZAR 460','Saldo estimado ZAR 740–1.540 / casal');
-const restaurantBalances={'Gold Restaurant':['ZAR 626 / casal','R$ 167,90'],'Delaire Graff Restaurant':['ZAR 599–1.399 / casal','ZAR 1.001'],'Grande Provence':['ZAR 800–1.600 / casal','ZAR 600'],'Franks Corner':['ZAR 790–1.390 / casal','ZAR 410'],'Maison':['ZAR 1.200–2.000 / casal','ZAR 400'],'La Petite Ferme Bistro':['ZAR 740–1.540 / casal','ZAR 460']};
-document.querySelectorAll('#restaurantes .place-card').forEach(card=>{const data=restaurantBalances[card.querySelector('h3')?.textContent.trim()];if(!data)return;const money=[...card.querySelectorAll('.place-detail')].find(el=>el.querySelector('.pd-icon')?.textContent.trim()==='💰');if(money)money.querySelector('.pd-text').textContent=`Saldo estimado ${data[0]}`;const paid=document.createElement('div');paid.className='place-detail';paid.innerHTML=`<span class="pd-icon">💳</span><span class="pd-text">Pago antecipadamente: ${data[1]}</span>`;(money||card.querySelector('.place-card-body').lastElementChild).after(paid)});
 // ── DIA ATUAL ──
 const tripStart=new Date(2026,7,30),tripEnd=new Date(2026,8,10),todayLocal=new Date();todayLocal.setHours(0,0,0,0);let currentDayIndex=Math.floor((todayLocal-tripStart)/86400000);currentDayIndex=Math.max(0,Math.min(11,currentDayIndex));const currentDayNumber=currentDayIndex+1,currentSource=document.querySelector(`#roteiro .day-card[data-day="${currentDayNumber}"]`),currentClone=currentSource.cloneNode(true);currentClone.classList.add('open','current-day-card');currentClone.querySelectorAll('[id]').forEach(el=>{const originalId=el.id;el.id=`today-${originalId}`;if(el.matches('input[type="checkbox"]'))el.dataset.checkKey=originalId});currentClone.querySelectorAll('label[for]').forEach(label=>label.setAttribute('for',`today-${label.getAttribute('for')}`));const currentSection=document.createElement('div');currentSection.className='section active';currentSection.id='diaatual';const currentState=todayLocal<tripStart?'Antes da viagem · exibindo o primeiro dia':todayLocal>tripEnd?'Viagem concluída · exibindo o último dia':'Hoje na viagem';currentSection.innerHTML='<div class="section-header"><h2>Dia Atual</h2><p>Seu roteiro completo para consultar durante o dia</p></div><div class="current-day-status"></div>';currentSection.querySelector('.current-day-status').textContent=currentState;currentSection.append(currentClone);document.getElementById('roteiro').before(currentSection);document.getElementById('roteiro').classList.remove('active');const currentNav=document.createElement('button');currentNav.className='nav-btn active';currentNav.dataset.section='diaatual';currentNav.textContent='☀️ Dia Atual';const roteiroNav=document.querySelector('.nav-btn[data-section="roteiro"]');roteiroNav.classList.remove('active');roteiroNav.before(currentNav);
 // ── NAV ──
